@@ -261,14 +261,14 @@
 			center: [-79.22, 43.765], 
 			zoom: 12,
 			maxZoom: 13.5,
-			minZoom: 10,
+			minZoom: 11,
 			bearing: -17.7,
 			transformConstrain: (lngLat, zoom) => ({
 				center: new maplibregl.LngLat(
 					clamp(lngLat.lng, west, east),
 					clamp(lngLat.lat, south, north)
 				),
-				zoom: clamp(zoom, 10, 13.5)
+				zoom: clamp(zoom, 11, 13.5)
 			}),
 			scrollZoom: true,
 			attributionControl: false
