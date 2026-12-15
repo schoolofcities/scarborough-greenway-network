@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte'
 	import maplibregl from "maplibre-gl";
 	import notScarborough from "./data/notScarborough.geo.json"
-	import greenspace from "./data/greenspace.geo.json"
+	import morningsidePark from "./data/morningsidePark.geo.json"
 	import rougePark from "./data/rougePark.geo.json"
 	import bikeRoutes from "./data/bikeRoutes.geo.json"
 	import futureTransit from "./data/futureTransit.geo.json"
@@ -251,9 +251,9 @@
 				'data': notScarborough.features[0]
 			});
 
-			map.addSource('greenspace', {
+			map.addSource('morningsidePark', {
 				'type': 'geojson',
-				'data': greenspace.features[0]
+				'data': morningsidePark.features[0]
 			});
 
 			map.addSource('rougePark', {
@@ -438,7 +438,7 @@
 			map.addLayer({
 				'id': 'greenspaceFill',
 				'type': 'fill',
-				'source': 'greenspace',
+				'source': 'morningsidePark',
 				'layout': {},
 				'paint': {
 					'fill-color': '#F4F8EB'
