@@ -1,0 +1,22 @@
+{
+"type": "FeatureCollection",
+"name": "detailedNeighbourhoods",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "Agincourt North" }, "geometry": { "type": "Point", "coordinates": [ -79.2664391, 43.8080383 ] } },
+{ "type": "Feature", "properties": { "name": "Malvern" }, "geometry": { "type": "Point", "coordinates": [ -79.2217008, 43.8091955 ] } },
+{ "type": "Feature", "properties": { "name": "Malvern West" }, "geometry": { "type": "Point", "coordinates": [ -79.248491, 43.790679 ] } },
+{ "type": "Feature", "properties": { "name": "Rouge Park" }, "geometry": { "type": "Point", "coordinates": [ -79.1580323, 43.8045003 ] } },
+{ "type": "Feature", "properties": { "name": "Steeles" }, "geometry": { "type": "Point", "coordinates": [ -79.3145378, 43.8161778 ] } },
+{ "type": "Feature", "properties": { "name": "Tam O'Shanter" }, "geometry": { "type": "Point", "coordinates": [ -79.2980941, 43.7810454 ] } },
+{ "type": "Feature", "properties": { "name": "Clark's Corners" }, "geometry": { "type": "Point", "coordinates": [ -79.2977951, 43.7964095 ] } },
+{ "type": "Feature", "properties": { "name": "Sullivan" }, "geometry": { "type": "Point", "coordinates": [ -79.3127571, 43.7731741 ] } },
+{ "type": "Feature", "properties": { "name": "Maryvale" }, "geometry": { "type": "Point", "coordinates": [ -79.3102297, 43.7590508 ] } },
+{ "type": "Feature", "properties": { "name": "Dorset Park" }, "geometry": { "type": "Point", "coordinates": [ -79.282067, 43.7528467 ] } },
+{ "type": "Feature", "properties": { "name": "Wexford Heights" }, "geometry": { "type": "Point", "coordinates": [ -79.304641, 43.7432421 ] } },
+{ "type": "Feature", "properties": { "name": "Golden Mile" }, "geometry": { "type": "Point", "coordinates": [ -79.2876217, 43.7278414 ] } },
+{ "type": "Feature", "properties": { "name": "Birch Cliff" }, "geometry": { "type": "Point", "coordinates": [ -79.2638957, 43.697007 ] } },
+{ "type": "Feature", "properties": { "name": "Upper Guild" }, "geometry": { "type": "Point", "coordinates": [ -79.2074246, 43.7516581 ] } },
+{ "type": "Feature", "properties": { "name": "Guildwood Village" }, "geometry": { "type": "Point", "coordinates": [ -79.1924888, 43.7523702 ] } }
+]
+}

@@ -2,10 +2,14 @@
 	import { onMount } from 'svelte'
 	import maplibregl from "maplibre-gl";
 	import notScarborough from "./data/notScarborough.geo.json"
+	import greenspace from "./data/greenspace.geo.json"
+	import rougePark from "./data/rougePark.geo.json"
 	import bikeRoutes from "./data/bikeRoutes.geo.json"
 	import futureTransit from "./data/futureTransit.geo.json"
 	import futureTransitStations from "./data/futureTransitStations.geo.json"
 	import greenwayNetwork from "./data/greenwayNetwork.geo.json"
+	import neighbourhoods from "./data/neighbourhoods.geo.json"
+	import moreNeighbourhoods from "./data/moreNeighbourhoods.geo.json"
 	import Info from "./lib/Info.svelte";
 
 	let map;
@@ -77,23 +81,10 @@
 					'source-layer': 'land',
 					filter: ['match', ['get', 'kind'],
 						['park', 'forest', 'grass', 'meadow', 'scrub', 'heath', 'cemetery', 'farmland',
-						 'village_green', 'recreation_ground', 'golf_course', 'garden', 'playground'],
+						 'village_green', 'recreation_ground', 'golf_course', 'garden','farmyard','farm', 'playground'],
 						true, false],
 					paint: {
 						'fill-color': '#ecf5db'
-					}
-				},
-				{
-					id: 'light-green',
-					type: 'fill',
-					source: 'osm',
-					'source-layer': 'land',
-					filter: ['match', ['get', 'kind'],
-						['brownfield', 'greenfield', 'quarry', 'landfill', 'construction', 'basin','orchard',
-						'vineyard','allotments','farmyard','farm','wetland','marsh','mud','sand'],
-						true, false],
-					paint: {
-						'fill-color': '#F4F8EB'
 					}
 				},
 				{
@@ -115,32 +106,6 @@
 					}
 				},
 				{
-					// Smaller roads (service roads, driveways, lanes, tracks,
-					// ramps/slip roads, pedestrian ways) drawn thinner than the
-					// regular street network, at every zoom the map allows.
-					id: 'minor-streets',
-					type: 'line',
-					source: 'osm',
-					'source-layer': 'streets',
-					minzoom: 10,
-					filter: ['all',
-						roadIn(['service', 'track', 'street_limited', 'secondary_link', 'tertiary_link', 'busway']),
-						['!=', ['get', 'tunnel'], true]
-					],
-					layout: {
-						'line-cap': 'round',
-						'line-join': 'round'
-					},
-					paint: {
-						'line-width': ['interpolate', ['exponential', 1.5], ['zoom'],
-							10, 0.2,
-							13, 0.6,
-							18, 6
-						],
-						'line-color': 'hsl(0, 8%, 90%)'
-					}
-				},
-				{
 					id: 'streets',
 					type: 'line',
 					source: 'osm',
@@ -150,8 +115,7 @@
 						['step', ['zoom'],
 							roadIn(['motorway', 'trunk']),
 							6, roadIn(['motorway', 'trunk', 'primary']),
-							8, roadIn(['motorway', 'trunk', 'primary', 'secondary']),
-							10, roadIn(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'secondary', 'tertiary', 'street']),
+							7, roadIn(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'secondary', 'tertiary', 'street']),
 						],
 						['!=', ['get', 'bridge'], true],
 						['!=', ['get', 'tunnel'], true]
@@ -162,9 +126,8 @@
 					},
 					paint: {
 						'line-width': ['interpolate', ['exponential', 1.5], ['zoom'],
-							5, ['match', roadClass, ['motorway', 'trunk', 'primary'], 0.75, ['secondary', 'tertiary'], 0.1, 0],
+							5, ['match', roadClass, ['motorway', 'trunk', 'primary'], 0.75, ['secondary', 'tertiary'], 0.1, ['motorway_link', 'trunk_link', 'primary_link', 'street', 'street_limited'], 1, 0.5],
 							13, ['match', roadClass, ['motorway', 'trunk', 'primary'], 4, ['secondary', 'tertiary'], 2.5, ['motorway_link', 'trunk_link', 'primary_link', 'street', 'street_limited'], 1, 0.5],
-							18, ['match', roadClass, ['motorway', 'trunk', 'primary'], 32, ['secondary', 'tertiary'], 26, ['motorway_link', 'trunk_link', 'primary_link', 'street', 'street_limited'], 18, 10]
 						],
 						'line-color': roadColor
 					}
@@ -235,27 +198,6 @@
 						'text-halo-width': 1.25
 					}
 				},
-				// {
-				// 	id: 'neighbourhood-labels',
-				// 	type: 'symbol',
-				// 	source: 'osm',
-				// 	'source-layer': 'place_labels',
-				// 	filter: ['match', ['get', 'kind'], ['city'], true, false],
-				// 	layout: {
-				// 		'text-field': ['get', 'name'],
-				// 		'text-font': ['Open Sans Bold'],
-				// 		'text-size': ['interpolate', ['linear'], ['zoom'], 10, 9, 13.5, 12],
-				// 		'text-transform': 'uppercase',
-				// 		'text-letter-spacing': 0.1,
-				// 		'text-max-width': 7,
-				// 		'text-padding': 4
-				// 	},
-				// 	paint: {
-				// 		'text-color': 'hsl(0, 0%, 45%)',
-				// 		'text-halo-color': '#fff',
-				// 		'text-halo-width': 1.5
-				// 	}
-				// },
 			]
 		},
 			center: [-79.22, 43.765], 
@@ -295,10 +237,28 @@
 					break;
 				}
 			}
+			map.addSource('neighbourhoods', { 
+				type: 'geojson', 
+				data: neighbourhoods 
+			});
+			map.addSource('moreNeighbourhoods', { 
+				type: 'geojson', 
+				data: moreNeighbourhoods 
+			});
 
 			map.addSource('notScarborough', {
 				'type': 'geojson',
 				'data': notScarborough.features[0]
+			});
+
+			map.addSource('greenspace', {
+				'type': 'geojson',
+				'data': greenspace.features[0]
+			});
+
+			map.addSource('rougePark', {
+				'type': 'geojson',
+				'data': rougePark
 			});
 
 			map.addSource('bikeRoutes', {
@@ -325,6 +285,35 @@
 				'type': 'geojson',
 				'data': greenwayNetworkDash
 			});
+
+			map.addLayer({
+				id: 'neighbourhood-labels',
+				type: 'symbol',
+				source: 'neighbourhoods',
+				layout: {
+					'text-field': ['get', 'name'],
+					'text-font': ['Open Sans Regular'],
+					'text-size': ['interpolate', ['linear'], ['zoom'], 11, 10, 13.5, 14],
+					'text-transform': 'uppercase',
+					'text-letter-spacing': 0.1
+				},
+				paint: { 'text-color': 'hsl(0, 0%, 60%)', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
+			}, 'rail');
+
+			map.addLayer({
+				id: 'more-neighbourhood-labels',
+				type: 'symbol',
+				source: 'moreNeighbourhoods',
+				minzoom: 12,
+				layout: {
+					'text-field': ['get', 'name'],
+					'text-font': ['Open Sans Regular'],
+					'text-size': ['interpolate', ['linear'], ['zoom'], 11, 10, 13.5, 14],
+					'text-transform': 'uppercase',
+					'text-letter-spacing': 0.1
+				},
+				paint: { 'text-color': 'hsl(0, 0%, 60%)', 'text-halo-color': '#fff', 'text-halo-width': 1.5 }
+			}, 'rail');
 
 			map.addLayer({
 				'id': 'bike',
@@ -445,6 +434,26 @@
 					'line-opacity':1
 				}
 			});
+
+			map.addLayer({
+				'id': 'greenspaceFill',
+				'type': 'fill',
+				'source': 'greenspace',
+				'layout': {},
+				'paint': {
+					'fill-color': '#F4F8EB'
+				}
+			}, 'parks');
+
+			map.addLayer({
+				'id': 'rougeParkFill',
+				'type': 'fill',
+				'source': 'rougePark',
+				'layout': {},
+				'paint': {
+					'fill-color': '#F4F8EB'
+				}
+			}, 'parks');
 
 		});
 
