@@ -121,7 +121,7 @@
 
 	<p id="attribution">
 		Map built by <a href="https://jamaps.github.io" target="_blank">Jeff Allen</a> with  
-		©<a href='https://www.mapbox.com/about/maps/' target="_blank">Mapbox</a> & ©<a href='http://www.openstreetmap.org/copyright' target="_blank">OpenStreetMap</a> / <a href='https://www.mapbox.com/map-feedback/' target='_blank'>Improve this map</a>
+		©<a href='https://maplibre.org/' target="_blank">MapLibre</a> & ©<a href='http://www.openstreetmap.org/copyright' target="_blank">OpenStreetMap</a> / <a href='https://maplibre.org/community/#0.23/0/4.4' target='_blank'>Improve this map</a>
 	</p>
 
 </div>
